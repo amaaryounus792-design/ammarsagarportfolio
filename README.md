@@ -33,6 +33,12 @@ To use a separate PostgreSQL server, create `.env` from `.env.example` and set `
 
 The API uses HTTP-only session cookies; content edits, media uploads, and contact inbox access require admin authentication. Public visitors can only submit contact messages and read published content.
 
+## Contact form email
+
+The contact form sends email through EmailJS and also stores each submission in the portfolio inbox. Its EmailJS service ID, template ID, and public key are configured in `src/components/DynamicPublicSections.jsx`; the public key is intended for browser use.
+
+Configure the EmailJS template to send to your inbox and use these template variables: `from_name`, `from_email`, `reply_to`, `subject`, and `message`. Add your deployed site domain to the allowed domains in EmailJS (and `localhost` for local testing). Do not put an EmailJS private key in frontend code.
+
 ## Production
 
 Build and serve the frontend/API with:
