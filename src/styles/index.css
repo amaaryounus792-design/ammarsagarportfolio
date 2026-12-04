@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: 7 19 12;
+  --bg-2: 11 29 18;
+  --card: 16 35 24;
+  --ink: 247 255 249;
+  --muted: 188 208 194;
+}
+
+:root.light {
+  color-scheme: light;
+  --bg: 246 250 247;
+  --bg-2: 255 255 255;
+  --card: 235 244 238;
+  --ink: 12 42 24;
+  --muted: 82 111 91;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #22C55E, #A7F3D0);
+  border-radius: 10px;
+}
+
+/* Gradient text helper */
+.gradient-text {
+  background: linear-gradient(90deg, #22C55E, #A7F3D0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glass card */
+.glass {
+  background: rgba(var(--card), 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+:root.light .glass {
+  border-color: rgba(34, 197, 94, 0.16);
+  box-shadow: 0 12px 30px rgba(34, 197, 94, 0.08);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid #22C55E;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
